@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healia - AI Health Companion</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+    
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Your Personal <span>AI Health</span> Companion</h1>
+                <p>Intelligent healthcare guidance powered by artificial intelligence</p>
+                <div class="cta-buttons">
+                    <a href="/symptom-checker.html" class="btn primary">
+<i class="fas fa-stethoscope"></i> Symptom Checker
+                    </a>
+                    <a href="/prescription.html" class="btn secondary">
+<i class="fas fa-prescription-bottle-alt"></i> Prescription Reader
+                    </a>
+                    <a href="/health-records.html" class="btn secondary">
+<i class="fas fa-file-medical"></i> Health Records
+                    </a>
+                </div>
+                <div class="language-toggle-container">
+                    <language-toggle></language-toggle>
+                </div>
+                <script src="components/language-toggle.js"></script>
+</div>
+            <div class="hero-image">
+                <img src="http://static.photos/medical/800x600/1" alt="AI Doctor">
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>How Healia Helps You</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI-Powered Diagnosis</h3>
+                    <p>Get accurate preliminary assessments based on your symptoms and medical history.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Multilingual Support</h3>
+                    <p>Available in English, Hindi, and 10+ regional languages for better understanding.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Smart Reminders</h3>
+                    <p>Never miss a dose with personalized medication reminders and tracking.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <h2>Trusted by Thousands</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Healia correctly identified that my symptoms needed a specialist, saving me months of wrong treatment."</p>
+                    <div class="user">
+                        <img src="http://static.photos/people/80x80/1" alt="User">
+                        <div>
+                            <h4>Rajesh Kumar</h4>
+                            <span>Farmer, Uttar Pradesh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <custom-footer></custom-footer>
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="components/emergency-button.js"></script>
+    <script src="components/docbot.js"></script>
+    <script src="components/language-toggle.js"></script>
+<emergency-button></emergency-button>
+    <doc-bot></doc-bot>
+</body>
+</html>

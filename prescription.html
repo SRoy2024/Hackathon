@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription Reader | Healia</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+    
+    <main class="prescription-reader">
+        <section class="reader-container">
+            <h1>Prescription Reader</h1>
+            <p class="subtitle">Upload or take a photo of your prescription to analyze it</p>
+            
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">
+                    <i class="fas fa-prescription-bottle-alt"></i>
+                </div>
+                <p>Drag & drop prescription image here</p>
+                <span>or</span>
+                <button class="btn primary" id="selectFileBtn">
+                    <i class="fas fa-folder-open"></i> Select File
+                </button>
+                <input type="file" id="fileInput" accept="image/*" capture="camera" hidden>
+            </div>
+
+            <div class="results-container hidden" id="resultsContainer">
+                <h2>Prescription Analysis</h2>
+                <div class="result-card">
+                    <div class="loading-animation">
+                        <div class="spinner"></div>
+                        <p>Analyzing your prescription...</p>
+                    </div>
+                    <div class="result-content hidden">
+                        <div class="prescription-details">
+                            <h3>Medication Details</h3>
+                            <div class="medication-list" id="medicationList"></div>
+                            
+                            <h3>Doctor's Instructions</h3>
+                            <div class="instructions" id="instructions"></div>
+                            
+                            <h3>Important Notes</h3>
+                            <div class="notes" id="notes"></div>
+                        </div>
+                        <button class="btn secondary" id="savePrescriptionBtn">
+                            <i class="fas fa-save"></i> Save to Health Records
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <custom-footer></custom-footer>
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="components/emergency-button.js"></script>
+    <script src="components/docbot.js"></script>
+    <emergency-button></emergency-button>
+    <doc-bot></doc-bot>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const selectFileBtn = document.getElementById('selectFileBtn');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const medicationList = document.getElementById('medicationList');
+            const instructions = document.getElementById('instructions');
+            const notes = document.getElementById('notes');
+            const savePrescriptionBtn = document.getElementById('savePrescriptionBtn');
+
+            // Handle file selection
+            selectFileBtn.addEventListener('click', () => fileInput.click());
+            
+            fileInput.addEventListener('change', handleFileSelect);
+            
+            // Drag and drop handlers
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, unhighlight, false);
+            });
+
+            function highlight() {
+                uploadArea.classList.add('highlight');
+            }
+
+            function unhighlight() {
+                uploadArea.classList.remove('highlight');
+            }
+
+            uploadArea.addEventListener('drop', handleDrop, false);
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                if (files.length) {
+                    fileInput.files = files;
+                    handleFileSelect({ target: fileInput });
+                }
+            }
+
+            function handleFileSelect(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                // Show loading state
+                resultsContainer.classList.remove('hidden');
+                
+                // In a real app, this would upload to your backend for OCR processing
+                // For demo, we'll simulate the API call
+                setTimeout(() => {
+                    // Hide loading and show results
+                    document.querySelector('.loading-animation').classList.add('hidden');
+                    document.querySelector('.result-content').classList.remove('hidden');
+                    
+                    // Mock response
+                    displayResults({
+                        medications: [
+                            {
+                                name: "Paracetamol",
+                                dosage: "500mg",
+                                frequency: "Every 6 hours",
+                                duration: "3 days",
+                                purpose: "Fever and pain relief"
+                            },
+                            {
+                                name: "Azithromycin",
+                                dosage: "500mg",
+                                frequency: "Once daily",
+                                duration: "5 days",
+                                purpose: "Antibiotic for infection"
+                            }
+                        ],
+                        instructions: "Take Paracetamol with food if stomach upset occurs. Complete full course of antibiotics even if symptoms improve.",
+                        notes: "Avoid alcohol while taking antibiotics. Follow up if symptoms worsen or persist beyond 5 days."
+                    });
+                }, 2000);
+            }
+
+            function displayResults(data) {
+                // Clear previous results
+                medicationList.innerHTML = '';
+                instructions.innerHTML = '';
+                notes.innerHTML = '';
+                
+                // Populate medications
+                data.medications.forEach(med => {
+                    const medItem = document.createElement('div');
+                    medItem.className = 'medication-item';
+                    medItem.innerHTML = `
+                        <h4>${med.name} <span>${med.dosage}</span></h4>
+                        <div class="med-details">
+                            <p><strong>Frequency:</strong> ${med.frequency}</p>
+                            <p><strong>Duration:</strong> ${med.duration}</p>
+                            <p><strong>Purpose:</strong> ${med.purpose}</p>
+                        </div>
+                    `;
+                    medicationList.appendChild(medItem);
+                });
+                
+                // Add instructions
+                instructions.innerHTML = `<p>${data.instructions}</p>`;
+                
+                // Add notes
+                notes.innerHTML = `<p>${data.notes}</p>`;
+                
+                // Scroll to results
+                resultsContainer.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            savePrescriptionBtn.addEventListener('click', function() {
+                // In a real app, this would save to user's health records
+                alert('Prescription saved to your health records!');
+            });
+        });
+    </script>
+</body>
+</html>
