@@ -127,19 +127,50 @@ class DocBot extends HTMLElement {
           position: fixed;
           bottom: 170px;
           right: 30px;
-          width: 60px;
-          height: 60px;
+          width: 65px;
+          height: 65px;
           border-radius: 50%;
-          background: var(--primary);
+          background: linear-gradient(135deg, #4CAF50, #45a049);
           color: white;
-          border: none;
-          box-shadow: 0 4px 12px rgba(58, 134, 255, 0.3);
-          font-size: 1.2rem;
+          border: 3px solid white;
+          box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4), 0 0 0 4px rgba(76, 175, 80, 0.1);
+          font-size: 1.4rem;
           cursor: pointer;
           display: flex;
           align-items: center;
           justify-content: center;
           z-index: 999;
+          transition: all 0.3s ease;
+          animation: gentlePulse 2s infinite;
+        }
+        
+        .toggle-btn:hover {
+          transform: scale(1.1);
+          box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5), 0 0 0 6px rgba(76, 175, 80, 0.15);
+        }
+        
+        .toggle-btn::before {
+          content: '';
+          position: absolute;
+          top: -5px;
+          left: -5px;
+          right: -5px;
+          bottom: -5px;
+          border-radius: 50%;
+          background: linear-gradient(45deg, #4CAF50, #45a049);
+          z-index: -1;
+          opacity: 0.3;
+          animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes gentlePulse {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.05); }
+        }
+        
+        @keyframes rotate {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
         }
 
         @keyframes slideUp {

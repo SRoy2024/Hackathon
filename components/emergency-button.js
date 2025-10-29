@@ -11,24 +11,71 @@ class EmergencyButton extends HTMLElement {
         }
         
         .main-button {
-          width: 60px;
-          height: 60px;
+          width: 70px;
+          height: 70px;
           border-radius: 50%;
-          background: #ff3b30;
+          background: linear-gradient(135deg, #ff3b30, #d70015);
           color: white;
-          border: none;
-          box-shadow: 0 4px 12px rgba(255, 59, 48, 0.3);
-          font-size: 1.2rem;
+          border: 4px solid white;
+          box-shadow: 0 8px 25px rgba(255, 59, 48, 0.5), 0 0 0 6px rgba(255, 59, 48, 0.2);
+          font-size: 1.5rem;
           cursor: pointer;
           display: flex;
           align-items: center;
           justify-content: center;
           transition: all 0.3s ease;
+          animation: emergencyPulse 1.5s infinite;
+          position: relative;
         }
         
         .main-button:hover {
-          transform: scale(1.1);
-          box-shadow: 0 6px 16px rgba(255, 59, 48, 0.4);
+          transform: scale(1.15);
+          box-shadow: 0 10px 30px rgba(255, 59, 48, 0.6), 0 0 0 8px rgba(255, 59, 48, 0.25);
+        }
+        
+        .main-button::before {
+          content: '';
+          position: absolute;
+          top: -8px;
+          left: -8px;
+          right: -8px;
+          bottom: -8px;
+          border-radius: 50%;
+          background: linear-gradient(45deg, #ff3b30, #d70015);
+          z-index: -1;
+          opacity: 0.4;
+          animation: emergencyRotate 2s linear infinite;
+        }
+        
+        .main-button::after {
+          content: 'SOS';
+          position: absolute;
+          bottom: -25px;
+          left: 50%;
+          transform: translateX(-50%);
+          font-size: 0.7rem;
+          font-weight: bold;
+          color: #ff3b30;
+          background: white;
+          padding: 2px 6px;
+          border-radius: 10px;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        @keyframes emergencyPulse {
+          0%, 100% { 
+            transform: scale(1);
+            box-shadow: 0 8px 25px rgba(255, 59, 48, 0.5), 0 0 0 6px rgba(255, 59, 48, 0.2);
+          }
+          50% { 
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(255, 59, 48, 0.7), 0 0 0 10px rgba(255, 59, 48, 0.3);
+          }
+        }
+        
+        @keyframes emergencyRotate {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
         }
         
         .menu {
