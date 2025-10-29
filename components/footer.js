@@ -46,25 +46,32 @@ class CustomFooter extends HTMLElement {
                     margin-bottom: 1.5rem;
                 }
 
-                .social-links {
-                    display: flex;
-                    gap: 1rem;
+                .footer-actions {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                    gap: 0.75rem;
+                    margin-top: 1rem;
                 }
 
-                .social-link {
-                    width: 40px;
-                    height: 40px;
-                    border-radius: 50%;
-                    background: rgba(255, 255, 255, 0.1);
+                .footer-action {
                     display: flex;
                     align-items: center;
-                    justify-content: center;
-                    transition: all 0.3s ease;
+                    gap: 0.6rem;
+                    padding: 0.7rem 0.9rem;
+                    background: rgba(255,255,255,0.08);
+                    border: 1px solid rgba(255,255,255,0.15);
+                    border-radius: 10px;
+                    color: white;
+                    text-decoration: none;
+                    transition: all 0.25s ease;
+                    font-weight: 500;
                 }
 
-                .social-link:hover {
-                    background: var(--primary);
-                    transform: translateY(-3px);
+                .footer-action i { color: var(--primary); }
+
+                .footer-action:hover {
+                    background: rgba(255,255,255,0.14);
+                    transform: translateY(-2px);
                 }
 
                 .footer-heading {
@@ -130,11 +137,11 @@ class CustomFooter extends HTMLElement {
                             <span class="footer-logo-text">Healia</span>
                         </div>
                         <p>Your AI-powered health companion providing intelligent healthcare solutions for everyone.</p>
-                        <div class="social-links">
-                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
-                            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <div class="footer-actions">
+                            <a href="mailto:support@healia.app" class="footer-action"><i class="fas fa-envelope"></i> Email Support</a>
+                            <a href="tel:+919999999999" class="footer-action"><i class="fas fa-phone"></i> Call Us</a>
+                            <a href="/privacy.html" class="footer-action"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                            <a href="/terms.html" class="footer-action"><i class="fas fa-file-contract"></i> Terms</a>
                         </div>
                     </div>
 

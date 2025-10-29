@@ -48,16 +48,16 @@ class EmergencyButton extends HTMLElement {
         }
         
         .main-button::after {
-          content: 'SOS';
+          content: 'Emergency';
           position: absolute;
-          bottom: -25px;
+          bottom: -28px;
           left: 50%;
           transform: translateX(-50%);
           font-size: 0.7rem;
           font-weight: bold;
           color: #ff3b30;
           background: white;
-          padding: 2px 6px;
+          padding: 2px 8px;
           border-radius: 10px;
           box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
@@ -146,8 +146,8 @@ class EmergencyButton extends HTMLElement {
             <span>SOS Alert</span>
           </div>
         </div>
-        <button class="main-button" id="emergencyButton">
-          <i class="fas fa-plus"></i>
+        <button class="main-button" id="emergencyButton" aria-label="Emergency actions" title="Emergency actions">
+          <i class="fas fa-life-ring"></i>
         </button>
       </div>
     `;

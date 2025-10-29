@@ -96,27 +96,38 @@ class CustomNavbar extends HTMLElement {
         }
 
         .location-btn {
-          background: #4CAF50;
-          color: white;
-          border: none;
-          border-radius: 50%;
-          width: 40px;
+          background: #fff;
+          color: #0d6efd;
+          border: 2px solid #0d6efd;
+          border-radius: 12px;
           height: 40px;
-          display: flex;
+          display: inline-flex;
           align-items: center;
-          justify-content: center;
+          gap: 8px;
+          padding: 0 10px;
           cursor: pointer;
-          transition: all 0.3s ease;
+          transition: all 0.25s ease;
           margin-right: 0.5rem;
+          font-weight: 600;
+        }
+
+        .location-btn i { font-size: 1rem; }
+        .loc-text { font-size: 0.85rem; display: none; }
+
+        @media (min-width: 992px) {
+          .loc-text { display: inline; }
         }
 
         .location-btn:hover {
-          background: #45a049;
-          transform: scale(1.1);
+          background: #0d6efd;
+          color: #fff;
+          transform: translateY(-1px);
         }
 
         .location-btn.disabled {
-          background: #ccc;
+          background: #f1f3f5;
+          color: #94a3b8;
+          border-color: #e9ecef;
           cursor: not-allowed;
         }
 
@@ -153,10 +164,12 @@ class CustomNavbar extends HTMLElement {
             <a href="/symptom-checker.html" class="nav-link" data-i18n="Symptom Checker">Symptom Checker</a>
             <a href="/prescription.html" class="nav-link" data-i18n="Prescription">Prescription</a>
             <a href="/health-records.html" class="nav-link" data-i18n="Health Records">Health Records</a>
-            <a href="/about" class="nav-link" data-i18n="About">About</a>
-            <a href="/login" class="cta-button" data-i18n="Login">Login</a>
-            <button class="location-btn" id="locationBtn" title="Enable Location">
-              <i class="fas fa-map-marker-alt"></i>
+            <a href="/future-vision.html" class="nav-link" data-i18n="Future Vision">Future Vision</a>
+            <a href="/about.html" class="nav-link" data-i18n="About">About</a>
+            <button class="cta-button" id="loginBtn" data-i18n="Login">Login</button>
+            <button class="location-btn" id="locationBtn" title="Enable Location" aria-label="Enable Location">
+              <i class="fas fa-location-dot"></i>
+              <span class="loc-text">Location</span>
             </button>
             <select class="language-select" id="languageSelect">
               <option value="en">🌐 English</option>
@@ -189,6 +202,21 @@ class CustomNavbar extends HTMLElement {
     locationBtn.addEventListener('click', () => {
       this.triggerLocationPopup();
     });
+
+    // Setup login button
+    const loginBtn = this.shadowRoot.getElementById('loginBtn');
+    loginBtn.addEventListener('click', () => {
+      this.handleLoginClick();
+    });
+
+    // Listen for authentication events
+    document.addEventListener('userSignedIn', (e) => {
+      this.updateLoginButton(e.detail.user);
+    });
+
+    document.addEventListener('userSignedOut', () => {
+      this.updateLoginButton(null);
+    });
   }
 
   updateLocationButton() {
@@ -198,11 +226,11 @@ class CustomNavbar extends HTMLElement {
     if (locationAllowed) {
       locationBtn.classList.add('disabled');
       locationBtn.title = 'Location enabled - Click to reset';
-      locationBtn.innerHTML = '<i class="fas fa-check"></i>';
+      locationBtn.innerHTML = '<i class="fas fa-location-arrow"></i><span class="loc-text">Enabled</span>';
     } else {
       locationBtn.classList.remove('disabled');
       locationBtn.title = 'Enable Location Services';
-      locationBtn.innerHTML = '<i class="fas fa-map-marker-alt"></i>';
+      locationBtn.innerHTML = '<i class="fas fa-location-dot"></i><span class="loc-text">Location</span>';
     }
   }
 
@@ -226,6 +254,31 @@ class CustomNavbar extends HTMLElement {
       if (locationPopup) {
         locationPopup.showPopup();
       }
+    }
+  }
+
+  handleLoginClick() {
+    // Dispatch event to show auth modal
+    document.dispatchEvent(new CustomEvent('loginRequested'));
+  }
+
+  updateLoginButton(user) {
+    const loginBtn = this.shadowRoot.getElementById('loginBtn');
+    
+    if (user) {
+      loginBtn.innerHTML = `
+        <i class="fas fa-user-circle"></i>
+        <span>${user.name}</span>
+      `;
+      loginBtn.title = `Signed in as ${user.name}`;
+      loginBtn.style.background = '#4CAF50';
+    } else {
+      loginBtn.innerHTML = `
+        <i class="fas fa-sign-in-alt"></i>
+        <span data-i18n="Login">Login</span>
+      `;
+      loginBtn.title = 'Sign in to Healia';
+      loginBtn.style.background = '';
     }
   }
 
